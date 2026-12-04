@@ -3,7 +3,7 @@
 # Sensor RTD PT100
 # Codigo optimizado bajo el estandar PEP 8
 
-
+ 
 temperaturas_caldera = [
     110.5,
     112.3,
