@@ -1,5 +1,7 @@
 
-modbus_tuf = {
+"""Consulta de registros Modbus del medidor ultrasónico TUF-2000M."""
+
+MODBUS_TUF = {
     "0x01": {
         "unit": "m3/h",
         "multiplier": 0.1,
@@ -17,13 +19,13 @@ modbus_tuf = {
     },
 }
 
-nombres_registros = {
+NOMBRES_REGISTROS = {
     "caudal instantaneo": "0x01",
     "velocidad del fluido": "0x03",
     "totalizador positivo": "0x09",
 }
 
-max_intentos = 5
+MAX_INTENTOS = 5
 intento = 0
 
 print("CONSULTA DE REGISTROS - TUF-2000M")
@@ -31,7 +33,7 @@ print("Puede consultar por direccion o nombre.")
 print("Ejemplos: 0x01, caudal instantaneo")
 print("Escriba 'salir' para terminar.\n")
 
-while intento < max_intentos:
+while intento < MAX_INTENTOS:
     consulta = input(
         "Ingrese la direccion o variable: "
     ).strip().lower()
@@ -42,29 +44,23 @@ while intento < max_intentos:
 
     direccion = consulta
 
-    if direccion not in modbus_tuf:
-        direccion = nombres_registros.get(consulta, "")
+    if direccion not in MODBUS_TUF:
+        direccion = NOMBRES_REGISTROS.get(consulta, "")
 
-    registro = modbus_tuf.get(direccion)
+    registro = MODBUS_TUF.get(direccion)
 
     if registro is not None:
         print("\nRegistro encontrado")
         print("Direccion:", direccion)
-        print("Unidad:", registro.get("unit", "No disponible"))
-        print(
-            "Factor de escala:",
-            registro.get("multiplier", "No disponible"),
-        )
-        print(
-            "Tipo de registro:",
-            registro.get("modbus_type", "No disponible"),
-        )
+        print("Unidad:", registro["unit"])
+        print("Factor de escala:", registro["multiplier"])
+        print("Tipo de registro:", registro["modbus_type"])
     else:
         print("\nError: registro no encontrado.")
         print("Verifique la direccion o el nombre ingresado.")
 
     intento += 1
-    print("Intento", intento, "de", max_intentos, "\n")
+    print("Intento", intento, "de", MAX_INTENTOS, "\n")
 
 else:
     print("Se alcanzo el limite de consultas.")
