@@ -1,19 +1,25 @@
 
-presion = 1.5
+"""Simulacion de control de presion en una red de gas natural."""
 
-for lectura in range(10):
+PRESION_INICIAL = 1.5
+LIMITE_CRITICO = 6.0
+MAX_LECTURAS = 10
+
+presion = PRESION_INICIAL
+
+for lectura in range(MAX_LECTURAS):
     print(f"Lectura {lectura + 1}: {presion:.2f} bar")
 
-    if presion >= 6.0:
-        print("CRÍTICO: Ruptura inminente. Abortar.")
+    if presion >= LIMITE_CRITICO:
+        print("CRITICO: Ruptura inminente. Abortar.")
         break
 
     if presion < 2.0:
-        print("Acción: Inyectando presión a la red")
+        print("Accion: Inyectando presion a la red")
         presion += 0.5
     elif 2.0 <= presion <= 4.5:
-        print("Acción: Flujo nominal estabilizado")
+        print("Accion: Flujo nominal estabilizado")
         presion += 0.1
     else:
-        print("Acción: Purga de emergencia abierta")
+        print("Accion: Purga de emergencia abierta")
         presion -= 0.8
